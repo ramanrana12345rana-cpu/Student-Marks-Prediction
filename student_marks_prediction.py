@@ -93,3 +93,17 @@ try:
 
 except ValueError:
     print("Please enter a valid number!")
+try:
+    study_hours = float(input("Enter Study Hours (0-10): "))
+
+    if 0 <= study_hours <= 10:
+        prediction = model.predict([[study_hours]])
+        student_marks = prediction[0]
+
+        print("Predicted Marks:", round(student_marks, 2))
+
+    else:
+        print("Invalid Input!")
+
+except ValueError:
+    print("Please enter a valid number!")
